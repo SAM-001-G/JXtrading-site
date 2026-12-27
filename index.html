@@ -17,19 +17,22 @@
         <!-- End Google Tag Manager -->
 
         <meta charset="UTF-8" />
-        <link rel="icon" type="image/svg+xml" href="/deriv-logo.svg" />
+        <link rel="icon" type="image/png" href="/logo-mark.png" />
+        <link rel="apple-touch-icon" href="/logo.png" />
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#39D82C" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-        <meta name="title" content="Automate Your Trades | Deriv Bot" />
+        <meta name="title" content="JXTrading | Trade • Invest • Grow" />
         <meta
             name="description"
-            content="Import your current bot or learn how to create a trading bot from scratch with our detailed guides, FAQs, and tutorials. Start with a quick strategy!"
+            content="JXTrading — Automated trading bot platform. Build, test, and run trading strategies with real-time market data."
         />
-        <meta property="og:title" content="Deriv Bot" />
+        <meta property="og:title" content="JXTrading" />
         <meta
             property="og:description"
-            content="Import your current bot or learn how to create a trading bot from scratch with our detailed guides, FAQs, and tutorials. Start with a quick strategy!"
+            content="JXTrading — Automated trading bot platform. Build, test, and run trading strategies with real-time market data."
         />
-        <title>Automate Your Trades | Deriv Bot</title>
+        <title>JXTrading | Trade • Invest • Grow</title>
         <style>
             :root {
                 font-size: 62.5%;
@@ -95,5 +98,24 @@
             })(window, document, [].slice);
         </script>
         <!-- End LiveChat script -->
+        <script>
+            if ('serviceWorker' in navigator) {
+                var ua = navigator.userAgent.toLowerCase();
+                var shouldSkipSW = ua.includes('firefox') || (ua.includes('safari') && !ua.includes('chrome'));
+                if (shouldSkipSW) {
+                    navigator.serviceWorker.getRegistrations().then(function (regs) {
+                        regs.forEach(function (reg) {
+                            reg.unregister();
+                        });
+                    });
+                } else {
+                    window.addEventListener('load', function () {
+                        navigator.serviceWorker.register('/sw.js').catch(function (err) {
+                            console.warn('[SW] Registration failed:', err);
+                        });
+                    });
+                }
+            }
+        </script>
     </body>
 </html>

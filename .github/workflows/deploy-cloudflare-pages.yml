@@ -1,0 +1,57 @@
+name: Build and Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - jxtrading
+      - main
+    tags:
+      - production_v*
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-pages-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build_and_deploy:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate brand CSS
+        run: npm run generate:brand-css
+
+      - name: Type check
+        run: npm run type-check
+
+      - name: Build Production
+        run: npm run build
+        env:
+          APP_ENV: production
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          APP_ID: ${{ secrets.APP_ID }}
+          GD_API_KEY: ${{ secrets.GD_API_KEY }}
+          GD_APP_ID: ${{ secrets.GD_APP_ID }}
+          GD_CLIENT_ID: ${{ secrets.GD_CLIENT_ID }}
+
+      - name: Publish to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PROJECT_NAME: ${{ vars.CLOUDFLARE_PROJECT_NAME }}
+        run: |
+          npx wrangler pages deploy dist/ --project-name="$CLOUDFLARE_PROJECT_NAME" --branch=main

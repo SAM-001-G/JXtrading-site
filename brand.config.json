@@ -1,33 +1,33 @@
 {
-    "brand_name": "YourBrand",
-    "brand_domain": "yourbrand.com",
+    "brand_name": "JXTrading",
+    "brand_domain": "jxtrading.top",
     "brand_hostname": {
-        "staging": "staging.yourbrand.com/dashboard",
-        "production": "yourbrand.com/dashboard"
+        "staging": "staging.jxtrading.top/dashboard",
+        "production": "jxtrading.top/dashboard"
     },
-    "domain_name": "YourBrand.com",
+    "domain_name": "jxtrading.top",
     "colors": {
-        "primary": "#3b82f6",
-        "secondary": "#64748b",
-        "tertiary": "#8b5cf6",
-        "success": "#10b981",
+        "primary": "#39D82C",
+        "secondary": "#B4B9C0",
+        "tertiary": "#22A318",
+        "success": "#39D82C",
         "danger": "#ef4444",
         "warning": "#f59e0b",
         "info": "#0ea5e9",
-        "neutral": "#6b7280",
-        "black": "#0f172a",
+        "neutral": "#B4B9C0",
+        "black": "#000000",
         "white": "#ffffff",
         "grey": {
             "50": "#f8fafc",
             "100": "#f1f5f9",
             "200": "#e2e8f0",
             "300": "#cbd5e1",
-            "400": "#94a3b8",
+            "400": "#B4B9C0",
             "500": "#64748b",
             "600": "#475569",
             "700": "#334155",
-            "800": "#1e293b",
-            "900": "#0f172a"
+            "800": "#18181b",
+            "900": "#000000"
         }
     },
     "typography": {
@@ -58,14 +58,14 @@
         "css_variable_prefix": "--brand"
     },
     "platform": {
-        "name": "Trading Bot",
+        "name": "JXTrading",
         "logo": {
             "type": "component",
             "component_name": "BrandLogo",
-            "alt_text": "Trading Bot",
+            "alt_text": "JXTrading",
             "link_url": "/",
             "show_text": false,
-            "text": "Trading Bot"
+            "text": "JXTrading"
         },
         "footer": {
             "enable_language_settings": false,
@@ -73,10 +73,10 @@
         },
         "hostname": {
             "production": {
-                "com": "bot.yourbrand.com"
+                "com": "jxtrading.top"
             },
             "staging": {
-                "com": "staging-bot.yourbrand.com"
+                "com": "staging.jxtrading.top"
             }
         },
         "auth2_url": {
