@@ -27,13 +27,13 @@ export const WS_SERVERS = {
 // =============================================================================
 
 // Helper to check if we're on production domains
+export const isLocal = () => /localhost(:\d+)?$/i.test(window.location.hostname);
+
 export const isProduction = () => {
     const hostname = window.location.hostname;
     const productionDomains = Object.values(PRODUCTION_DOMAINS) as string[];
-    return productionDomains.includes(hostname);
+    return productionDomains.includes(hostname) || (isLocal() && process.env.APP_ENV === 'production');
 };
-
-export const isLocal = () => /localhost(:\d+)?$/i.test(window.location.hostname);
 
 const getDefaultServerURL = () => {
     const isProductionEnv = isProduction();

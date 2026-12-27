@@ -259,9 +259,15 @@
     align-items: center;
 
     button {
-        font-weight: 400;
+        font-weight: 600;
         margin-inline-end: 1.6rem;
         border-radius: 16px;
+    }
+
+    button:last-child {
+        background-color: var(--brand-primary) !important;
+        color: #000000 !important;
+        border-color: var(--brand-primary) !important;
     }
 
     &--loading {
