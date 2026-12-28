@@ -35,23 +35,21 @@
     --text-align-right: right;
     --text-align-center: center;
 
-
-
     /* Brand colors - dynamically generated from brand.config.json */
     --brand-white: #ffffff;
     --brand-dark-grey: #000000;
-    --brand-red-coral: #39D82C; /* legacy compatibility */
-    --brand-orange: #22A318; /* legacy compatibility */
+    --brand-red-coral: #39d82c; /* legacy compatibility */
+    --brand-orange: #22a318; /* legacy compatibility */
 
     /* Dynamic brand colors (set by brand configuration) */
-    --brand-primary: #39D82C;
-    --brand-secondary: #B4B9C0;
-    --brand-tertiary: #22A318;
-    --brand-success: #39D82C;
+    --brand-primary: #39d82c;
+    --brand-secondary: #b4b9c0;
+    --brand-tertiary: #22a318;
+    --brand-success: #39d82c;
     --brand-danger: #ef4444;
     --brand-warning: #f59e0b;
     --brand-info: #0ea5e9;
-    --brand-neutral: #B4B9C0;
+    --brand-neutral: #b4b9c0;
 
     /* Brand typography - dynamically generated from brand.config.json */
     --brand-font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
